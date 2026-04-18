@@ -3,708 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Financial Forecasting & Budgeting Excel Models | Fiverr Gig</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #0a0a0a;
-    --paper: #f5f0e8;
-    --gold: #c9933a;
-    --gold-light: #e8c06a;
-    --sage: #3d5a47;
-    --sage-light: #5a7a65;
-    --cream: #faf7f0;
-    --rule: #d4c9b0;
-    --muted: #7a7060;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--paper);
-    color: var(--ink);
-    line-height: 1.6;
-  }
-
-  /* ── HEADER ── */
-  .masthead {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 48px 40px 40px;
-    position: relative;
-    overflow: hidden;
-  }
-  .masthead::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
-  }
-  .masthead::after {
-    content: '§';
-    font-family: 'Playfair Display', serif;
-    font-size: 320px;
-    color: rgba(255,255,255,0.025);
-    position: absolute;
-    right: -20px;
-    top: -60px;
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .masthead-inner {
-    max-width: 820px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--gold);
-    color: var(--ink);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 5px 12px;
-    margin-bottom: 20px;
-  }
-
-  .gig-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 5vw, 52px);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-  }
-
-  .gig-title em {
-    font-style: italic;
-    color: var(--gold-light);
-  }
-
-  .gig-subtitle {
-    font-size: 15px;
-    color: rgba(250,247,240,0.65);
-    font-weight: 300;
-    max-width: 520px;
-    margin-bottom: 28px;
-  }
-
-  .meta-row {
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .meta-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 13px;
-    font-weight: 500;
-    color: rgba(250,247,240,0.8);
-  }
-
-  .meta-item .dot {
-    width: 6px; height: 6px;
-    background: var(--gold);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  /* ── LAYOUT ── */
-  .layout {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 0 40px 60px;
-  }
-
-  /* ── DIVIDER ── */
-  .rule {
-    border: none;
-    border-top: 1px solid var(--rule);
-    margin: 32px 0;
-  }
-
-  .section-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 14px;
-  }
-
-  /* ── PACKAGES ── */
-  .packages {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border: 1px solid var(--ink);
-    margin: 36px 0;
-    overflow: hidden;
-  }
-
-  .package {
-    padding: 28px 24px;
-    border-right: 1px solid var(--ink);
-    position: relative;
-    transition: background 0.2s;
-  }
-
-  .package:last-child { border-right: none; }
-
-  .package.featured {
-    background: var(--ink);
-    color: var(--cream);
-  }
-
-  .package-name {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    color: var(--muted);
-  }
-  .package.featured .package-name { color: var(--gold); }
-
-  .package-price {
-    font-family: 'Playfair Display', serif;
-    font-size: 36px;
-    font-weight: 900;
-    line-height: 1;
-    margin-bottom: 10px;
-  }
-
-  .package-desc {
-    font-size: 13px;
-    font-weight: 300;
-    opacity: 0.75;
-    margin-bottom: 18px;
-    min-height: 52px;
-  }
-
-  .package-features {
-    list-style: none;
-    font-size: 12.5px;
-  }
-
-  .package-features li {
-    padding: 5px 0;
-    border-top: 1px solid rgba(0,0,0,0.08);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .package.featured .package-features li { border-top-color: rgba(255,255,255,0.08); }
-
-  .package-features li::before {
-    content: '✓';
-    color: var(--sage);
-    font-weight: 700;
-    font-size: 11px;
-  }
-  .package.featured .package-features li::before { color: var(--gold); }
-
-  .pkg-btn {
-    display: block;
-    margin-top: 20px;
-    padding: 11px 18px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border: 1.5px solid var(--ink);
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    color: var(--ink);
-    background: transparent;
-  }
-  .package.featured .pkg-btn {
-    border-color: var(--gold);
-    color: var(--gold);
-  }
-  .pkg-btn:hover { background: var(--ink); color: var(--cream); }
-  .package.featured .pkg-btn:hover { background: var(--gold); color: var(--ink); }
-
-  /* ── DESCRIPTION ── */
-  .description {
-    font-size: 15px;
-    font-weight: 300;
-    color: #2a2a2a;
-    line-height: 1.8;
-  }
-
-  .description p { margin-bottom: 16px; }
-
-  .description strong {
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  /* ── DELIVERABLES GRID ── */
-  .deliverables {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin: 24px 0;
-  }
-
-  .deliv-item {
-    padding: 18px 20px;
-    background: var(--cream);
-    border-left: 3px solid var(--gold);
-  }
-
-  .deliv-item h4 {
-    font-family: 'Playfair Display', serif;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .deliv-item p {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin: 0;
-    line-height: 1.5;
-  }
-
-  /* ── PROCESS ── */
-  .process {
-    counter-reset: step;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 1px solid var(--rule);
-    overflow: hidden;
-  }
-
-  .process-step {
-    counter-increment: step;
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--rule);
-    position: relative;
-  }
-  .process-step:last-child { border-bottom: none; }
-
-  .step-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--rule);
-    line-height: 1;
-    min-width: 36px;
-  }
-
-  .step-content h4 {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 3px;
-  }
-
-  .step-content p {
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 300;
-  }
-
-  /* ── FAQ ── */
-  .faq-item {
-    border-bottom: 1px solid var(--rule);
-    padding: 20px 0;
-  }
-
-  .faq-q {
-    font-family: 'Playfair Display', serif;
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .faq-a {
-    font-size: 13.5px;
-    color: var(--muted);
-    font-weight: 300;
-    line-height: 1.7;
-  }
-
-  /* ── TAGS ── */
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .tag {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    padding: 5px 12px;
-    border: 1px solid var(--rule);
-    color: var(--muted);
-  }
-
-  /* ── REVIEWS ── */
-  .reviews {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-top: 16px;
-  }
-
-  .review-card {
-    padding: 20px;
-    background: var(--cream);
-    border-top: 2px solid var(--ink);
-  }
-
-  .review-stars {
-    color: var(--gold);
-    font-size: 13px;
-    margin-bottom: 8px;
-    letter-spacing: 2px;
-  }
-
-  .review-text {
-    font-size: 13px;
-    font-weight: 300;
-    font-style: italic;
-    color: #2a2a2a;
-    margin-bottom: 12px;
-    line-height: 1.6;
-  }
-
-  .review-author {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* ── CTA ── */
-  .cta-banner {
-    background: var(--sage);
-    color: var(--cream);
-    padding: 36px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-top: 40px;
-  }
-
-  .cta-text h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .cta-text p {
-    font-size: 13px;
-    opacity: 0.7;
-    font-weight: 300;
-  }
-
-  .cta-btn {
-    background: var(--gold);
-    color: var(--ink);
-    padding: 14px 32px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border: none;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: opacity 0.2s;
-    text-decoration: none;
-  }
-  .cta-btn:hover { opacity: 0.88; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 640px) {
-    .layout { padding: 0 20px 60px; }
-    .masthead { padding: 36px 20px 32px; }
-    .packages { grid-template-columns: 1fr; }
-    .package { border-right: none; border-bottom: 1px solid var(--ink); }
-    .package:last-child { border-bottom: none; }
-    .deliverables { grid-template-columns: 1fr; }
-    .reviews { grid-template-columns: 1fr; }
-    .cta-banner { flex-direction: column; text-align: center; }
-  }
-
-  /* ── ANIMATE ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .masthead-inner > * {
-    animation: fadeUp 0.5s ease both;
-  }
-  .masthead-inner > *:nth-child(1) { animation-delay: 0.05s; }
-  .masthead-inner > *:nth-child(2) { animation-delay: 0.15s; }
-  .masthead-inner > *:nth-child(3) { animation-delay: 0.25s; }
-  .masthead-inner > *:nth-child(4) { animation-delay: 0.35s; }
-</style>
+<title>Main Street Models — Financial Forecasting for Small Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- MASTHEAD -->
-<div class="masthead">
-  <div class="masthead-inner">
-    <div class="badge">⭐ Top Rated Seller &nbsp;·&nbsp; Finance & Excel</div>
-    <h1 class="gig-title">I will build custom <em>financial forecasting</em><br>& budgeting Excel models</h1>
-    <p class="gig-subtitle">Professional-grade spreadsheets built from scratch — tailored to your business, industry, and exact data inputs.</p>
-    <div class="meta-row">
-      <div class="meta-item"><span class="dot"></span> 5.0 ★ Rating (180+ reviews)</div>
-      <div class="meta-item"><span class="dot"></span> 24-hr response time</div>
-      <div class="meta-item"><span class="dot"></span> 300+ projects delivered</div>
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Main Street <span>Models</span></a>
+  <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://www.fiverr.com" target="_blank" class="nav-fiverr">Order on Fiverr ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Financial Clarity for Small Business</div>
+    <h1 class="hero-title">Your numbers,<br><em>finally making sense.</em></h1>
+    <p class="hero-sub">Custom Excel forecasting and budgeting models built around your business — not a template someone else outgrew.</p>
+    <div class="hero-cta">
+      <a href="contact.html" class="btn-primary">Start a Project</a>
+      <a href="services.html" class="btn-ghost">See What I Build →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">300+</span><span class="stat-label">Models Delivered</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">5.0★</span><span class="stat-label">Fiverr Rating</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">48hr</span><span class="stat-label">Avg. Response</span></div>
     </div>
   </div>
-</div>
+  <div class="hero-scroll">scroll</div>
+</section>
 
-<div class="layout">
+<!-- INTRO STRIP -->
+<section class="intro-strip">
+  <div class="container">
+    <p class="intro-text">Most small business owners are running on gut feeling and outdated spreadsheets. I build models that give you a <strong>real picture</strong> of where your money is going — and where it's headed.</p>
+  </div>
+</section>
 
-  <!-- PACKAGES -->
-  <div style="margin-top: 36px;">
-    <div class="section-label">Choose Your Package</div>
-    <div class="packages">
-
-      <div class="package">
-        <div class="package-name">Basic</div>
-        <div class="package-price">$75</div>
-        <div class="package-desc">Simple budget tracker or single-department P&L template.</div>
-        <ul class="package-features">
-          <li>1 financial model</li>
-          <li>Up to 12-month view</li>
-          <li>Static inputs</li>
-          <li>Charts & summary tab</li>
-          <li>3-day delivery</li>
-          <li>1 revision</li>
-        </ul>
-        <a href="#" class="pkg-btn">Select Basic</a>
-      </div>
-
-      <div class="package featured">
-        <div class="package-name">Standard ★ Most Popular</div>
-        <div class="package-price">$175</div>
-        <div class="package-desc">Full 3-statement model or rolling 3-year forecast with dynamic scenarios.</div>
-        <ul class="package-features">
-          <li>Income + Cash Flow + Balance Sheet</li>
-          <li>3-year rolling forecast</li>
-          <li>3 scenario toggles (Base / Bull / Bear)</li>
-          <li>KPI dashboard with charts</li>
-          <li>Dynamic input assumptions panel</li>
-          <li>5-day delivery</li>
-          <li>3 revisions</li>
-        </ul>
-        <a href="#" class="pkg-btn">Select Standard</a>
-      </div>
-
-      <div class="package">
-        <div class="package-name">Premium</div>
-        <div class="package-price">$350</div>
-        <div class="package-desc">Investor-ready model with full valuation, DCF, and sensitivity analysis.</div>
-        <ul class="package-features">
-          <li>Everything in Standard</li>
-          <li>DCF valuation model</li>
-          <li>Sensitivity & scenario tables</li>
-          <li>Department-level drill-down</li>
-          <li>Investor-ready formatting</li>
-          <li>7-day delivery</li>
-          <li>Unlimited revisions</li>
-        </ul>
-        <a href="#" class="pkg-btn">Select Premium</a>
-      </div>
-
+<!-- SERVICES PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">What I Build</div>
+      <h2>Financial tools that work<br><em>for your business</em></h2>
+    </div>
+    <div class="services-grid">
+      <a href="services.html" class="service-card">
+        <div class="service-icon">◈</div>
+        <h3>Revenue Forecasting</h3>
+        <p>Driver-based projections built around your actual revenue streams — not industry averages.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+      <a href="services.html" class="service-card">
+        <div class="service-icon">◇</div>
+        <h3>Annual Budget Models</h3>
+        <p>Plan your year with confidence. Month-by-month budgets with actuals tracking built in.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+      <a href="services.html" class="service-card">
+        <div class="service-icon">◉</div>
+        <h3>Cash Flow Forecasts</h3>
+        <p>Know exactly when cash is tight before it becomes a crisis. Rolling 13-week and annual views.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
+      <a href="services.html" class="service-card">
+        <div class="service-icon">◆</div>
+        <h3>Scenario Planning</h3>
+        <p>What if you hire two people? What if sales drop 20%? Toggle assumptions and see instantly.</p>
+        <span class="card-link">Learn more →</span>
+      </a>
     </div>
   </div>
+</section>
 
-  <hr class="rule">
-
-  <!-- DESCRIPTION -->
-  <div class="section-label">About This Gig</div>
-  <div class="description">
-    <p>Numbers should tell a clear story — and your spreadsheets should make that story easy to act on. I build <strong>custom financial models in Excel</strong> that give founders, CFOs, and business owners a precise, dynamic picture of where their business is headed.</p>
-    <p>Every model is built from scratch based on your specific business, industry, and financial data. No recycled templates. No cookie-cutter formulas. Just clean, well-structured spreadsheets designed for real-world use.</p>
-    <p>I work across industries — SaaS, e-commerce, hospitality, retail, services, real estate, and more — and I understand that different businesses need different models. I'll ask the right questions upfront so the final file reflects your actual revenue drivers, cost structure, and growth assumptions.</p>
-  </div>
-
-  <hr class="rule">
-
-  <!-- DELIVERABLES -->
-  <div class="section-label">What You Can Get Built</div>
-  <div class="deliverables">
-    <div class="deliv-item">
-      <h4>3-Statement Financial Model</h4>
-      <p>Integrated P&L, balance sheet, and cash flow statement with dynamic links.</p>
+<!-- HOW IT WORKS -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header light">
+      <div class="eyebrow">The Process</div>
+      <h2>Simple from start<br><em>to spreadsheet</em></h2>
     </div>
-    <div class="deliv-item">
-      <h4>Annual Budget & Variance Tracker</h4>
-      <p>Month-by-month budget vs. actuals with automatic variance calculations.</p>
-    </div>
-    <div class="deliv-item">
-      <h4>Revenue Forecasting Model</h4>
-      <p>Driver-based revenue projection by product line, channel, or customer segment.</p>
-    </div>
-    <div class="deliv-item">
-      <h4>Cash Flow Forecast</h4>
-      <p>13-week or 12-month rolling cash flow with payment timing controls.</p>
-    </div>
-    <div class="deliv-item">
-      <h4>Startup Financial Plan</h4>
-      <p>Pre-revenue and early-stage models for fundraising or business planning.</p>
-    </div>
-    <div class="deliv-item">
-      <h4>DCF & Valuation Model</h4>
-      <p>Discounted cash flow with WACC inputs, terminal value, and sensitivity tables.</p>
-    </div>
-    <div class="deliv-item">
-      <h4>Department / Cost Center Budgets</h4>
-      <p>Headcount planning, OpEx tracking, and roll-up to company-level view.</p>
-    </div>
-    <div class="deliv-item">
-      <h4>Scenario Analysis Tool</h4>
-      <p>Toggle between multiple scenarios — see the impact of key assumptions instantly.</p>
-    </div>
-  </div>
-
-  <hr class="rule">
-
-  <!-- PROCESS -->
-  <div class="section-label">How It Works</div>
-  <div class="process">
-    <div class="process-step">
-      <div class="step-num">01</div>
-      <div class="step-content">
-        <h4>Brief & Discovery</h4>
-        <p>You share your goals, industry, existing data, and any sample files. I ask clarifying questions to understand exactly what you need.</p>
+    <div class="process-row">
+      <div class="process-item">
+        <div class="process-num">01</div>
+        <h4>Tell me about your business</h4>
+        <p>Fill out a short intake form — your industry, what you need, and any data you have.</p>
       </div>
-    </div>
-    <div class="process-step">
-      <div class="step-num">02</div>
-      <div class="step-content">
-        <h4>Structure & Build</h4>
-        <p>I design the model architecture, build all formulas and logic, and structure the input assumptions panel so you can update it yourself going forward.</p>
+      <div class="process-arrow">→</div>
+      <div class="process-item">
+        <div class="process-num">02</div>
+        <h4>I build your model</h4>
+        <p>Every file is built from scratch to fit your specific revenue drivers and cost structure.</p>
       </div>
-    </div>
-    <div class="process-step">
-      <div class="step-num">03</div>
-      <div class="step-content">
-        <h4>Review & Refine</h4>
-        <p>You receive the draft file and we go through revisions until the output reflects your numbers accurately and intuitively.</p>
+      <div class="process-arrow">→</div>
+      <div class="process-item">
+        <div class="process-num">03</div>
+        <h4>Review & refine</h4>
+        <p>We go through revisions until the numbers are right and you understand how to use it.</p>
       </div>
-    </div>
-    <div class="process-step">
-      <div class="step-num">04</div>
-      <div class="step-content">
-        <h4>Delivery & Handoff</h4>
-        <p>Final .xlsx file delivered with a short walkthrough of how to use and update the model — it's built to be yours to own.</p>
+      <div class="process-arrow">→</div>
+      <div class="process-item">
+        <div class="process-num">04</div>
+        <h4>You own it</h4>
+        <p>Delivered as a clean .xlsx file you can update yourself — no ongoing dependency.</p>
       </div>
     </div>
   </div>
+</section>
 
-  <hr class="rule">
-
-  <!-- REVIEWS -->
-  <div class="section-label">Client Reviews</div>
-  <div class="reviews">
-    <div class="review-card">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"Delivered a complete 3-year forecast model that our board actually understood. Clean, professional, and built exactly to our specs. Will hire again without question."</p>
-      <div class="review-author">Michael T. — Series A Founder</div>
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Client Reviews</div>
+      <h2>What small business owners<br><em>are saying</em></h2>
     </div>
-    <div class="review-card">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"I've worked with a lot of Excel freelancers. This is the first model I've gotten that I can actually maintain myself without breaking anything."</p>
-      <div class="review-author">Sarah K. — E-commerce CFO</div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p>"Finally a model I can actually update myself. No broken formulas, no guessing. Worth every penny."</p>
+        <div class="review-author">Sarah K. — E-commerce Owner</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p>"Our cash flow forecast has saved us twice from being caught short. I check it every Monday morning."</p>
+        <div class="review-author">Marcus T. — Restaurant Owner</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p>"I brought this to my bank meeting and they were impressed. Got the loan approved first try."</p>
+        <div class="review-author">Priya M. — Retail Boutique</div>
+      </div>
     </div>
-    <div class="review-card">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"Incredibly fast, incredibly accurate. He built a scenario model for our hotel that ties occupancy directly to cash flow. Game changer for our monthly reviews."</p>
-      <div class="review-author">David R. — Hospitality Operator</div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-band-inner">
+      <div>
+        <h2>Ready to see your business clearly?</h2>
+        <p>Start with a free conversation — no obligation, no jargon.</p>
+      </div>
+      <div class="cta-band-btns">
+        <a href="contact.html" class="btn-primary">Get in Touch</a>
+        <a href="https://www.fiverr.com" target="_blank" class="btn-outline-light">Order on Fiverr ↗</a>
+      </div>
     </div>
-    <div class="review-card">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"The variance tracker replaced a nightmare of manual spreadsheets. Now our budget meetings actually run on time."</p>
-      <div class="review-author">Priya M. — Finance Manager, SaaS</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Main Street Models</div>
+        <p>Financial forecasting & budgeting Excel models for small business owners.</p>
+      </div>
+      <div class="footer-links">
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.fiverr.com" target="_blank">Fiverr ↗</a>
+      </div>
     </div>
+    <div class="footer-bottom">© 2026 Main Street Models. All rights reserved.</div>
   </div>
+</footer>
 
-  <hr class="rule">
-
-  <!-- FAQ -->
-  <div class="section-label">Frequently Asked Questions</div>
-
-  <div class="faq-item">
-    <div class="faq-q">Do I need to provide my own data?</div>
-    <div class="faq-a">Not necessarily. I can build models with placeholder assumptions that you fill in later, or work from whatever historical data you have. Many clients start with a blank model and populate it themselves after delivery.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">What if I'm not sure which package I need?</div>
-    <div class="faq-a">Send me a message describing your situation and I'll recommend the right scope. No obligation — I'd rather fit the work to your actual needs than oversell.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Will I be able to update the model myself after delivery?</div>
-    <div class="faq-a">Yes — that's a core design goal. All input assumptions are consolidated in a clearly labeled panel. You won't need to dig through formulas to update your numbers.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Do you work with Google Sheets?</div>
-    <div class="faq-a">My primary deliverable is Excel (.xlsx), which works in Google Sheets. If you need native Google Sheets optimization, mention it upfront and I can accommodate that.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Can you build industry-specific models?</div>
-    <div class="faq-a">Absolutely. I've built models for SaaS (MRR/ARR, churn), real estate (NOI, cap rate), restaurants, e-commerce, agencies, and more. The more context you give me about your business, the better the model.</div>
-  </div>
-
-  <hr class="rule">
-
-  <!-- TAGS -->
-  <div class="section-label">Skills & Tags</div>
-  <div class="tags">
-    <span class="tag">Financial Modeling</span>
-    <span class="tag">Excel</span>
-    <span class="tag">Budgeting</span>
-    <span class="tag">Forecasting</span>
-    <span class="tag">Cash Flow</span>
-    <span class="tag">P&L Model</span>
-    <span class="tag">DCF Valuation</span>
-    <span class="tag">Scenario Analysis</span>
-    <span class="tag">Startup Finance</span>
-    <span class="tag">3-Statement Model</span>
-    <span class="tag">KPI Dashboard</span>
-    <span class="tag">Variance Analysis</span>
-  </div>
-
-</div>
-
-<!-- CTA BANNER -->
-<div class="cta-banner">
-  <div class="cta-text">
-    <h3>Ready to get started?</h3>
-    <p>Message me with your project details — I'll respond within a few hours.</p>
-  </div>
-  <a href="#" class="cta-btn">Contact Me on Fiverr →</a>
-</div>
-
+<script src="main.js"></script>
 </body>
 </html>

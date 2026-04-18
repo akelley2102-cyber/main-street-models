@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Main Street Models</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Main Street <span>Models</span></a>
+  <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="https://www.fiverr.com" target="_blank" class="nav-fiverr">Order on Fiverr ↗</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Get in Touch</div>
+    <h1>Tell me about<br><em>your project</em></h1>
+    <p>Fill out the form below and I'll get back to you within 24 hours with thoughts and next steps.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <div class="contact-form-wrap">
+        <div id="formArea">
+          <div class="form-group">
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" placeholder="Jane Smith" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="jane@yourbusiness.com" />
+          </div>
+          <div class="form-group">
+            <label for="business">Business Name</label>
+            <input type="text" id="business" placeholder="Your Business LLC" />
+          </div>
+          <div class="form-group">
+            <label for="industry">Industry</label>
+            <select id="industry">
+              <option value="">Select your industry...</option>
+              <option>Retail</option>
+              <option>E-commerce</option>
+              <option>Restaurant / Food & Beverage</option>
+              <option>Hospitality</option>
+              <option>Agency / Creative Services</option>
+              <option>Real Estate</option>
+              <option>Professional Services / Consulting</option>
+              <option>SaaS / Tech</option>
+              <option>Construction / Trades</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>What do you need? *</label>
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" value="Revenue Forecast"> Revenue Forecast</label>
+              <label class="checkbox-label"><input type="checkbox" value="Annual Budget"> Annual Budget</label>
+              <label class="checkbox-label"><input type="checkbox" value="Cash Flow Forecast"> Cash Flow Forecast</label>
+              <label class="checkbox-label"><input type="checkbox" value="Scenario Planning"> Scenario Planning</label>
+              <label class="checkbox-label"><input type="checkbox" value="3-Statement Model"> 3-Statement Model</label>
+              <label class="checkbox-label"><input type="checkbox" value="Not Sure"> Not Sure — Need Advice</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="details">Tell me more about your project *</label>
+            <textarea id="details" rows="5" placeholder="What's your business situation? What decisions are you trying to make? Any data you already have? The more context the better."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Approximate budget</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="budget" value="Under $100"> Under $100</label>
+              <label class="radio-label"><input type="radio" name="budget" value="$100–$200"> $100–$200</label>
+              <label class="radio-label"><input type="radio" name="budget" value="$200–$400"> $200–$400</label>
+              <label class="radio-label"><input type="radio" name="budget" value="$400+"> $400+</label>
+              <label class="radio-label"><input type="radio" name="budget" value="Flexible"> Flexible / Not Sure</label>
+            </div>
+          </div>
+          <button class="btn-primary btn-full" onclick="submitForm()">Send Inquiry →</button>
+          <p class="form-note">I typically respond within 24 hours. You can also <a href="https://www.fiverr.com" target="_blank">message me directly on Fiverr ↗</a></p>
+        </div>
+
+        <!-- SUCCESS STATE -->
+        <div id="successArea" style="display:none;">
+          <div class="success-msg">
+            <div class="success-icon">✓</div>
+            <h3>Message received!</h3>
+            <p>Thanks for reaching out. I'll review your project details and get back to you within 24 hours.</p>
+            <p>In the meantime, feel free to <a href="services.html">browse the services page</a> or <a href="https://www.fiverr.com" target="_blank">check out my Fiverr profile</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-sidebar">
+        <div class="contact-info-card">
+          <h4>Prefer Fiverr?</h4>
+          <p>You can also place your order directly through Fiverr — same quality, same process, with Fiverr's buyer protection.</p>
+          <a href="https://www.fiverr.com" target="_blank" class="btn-outline fiverr-btn">View Fiverr Gig ↗</a>
+        </div>
+        <div class="contact-info-card">
+          <h4>Response time</h4>
+          <p>I typically respond to all inquiries within <strong>24 hours</strong>, often sooner. For urgent projects, mention your timeline in the message.</p>
+        </div>
+        <div class="contact-info-card">
+          <h4>Not sure what you need?</h4>
+          <p>That's completely fine — just describe your situation and what decisions you're trying to make. I'll recommend the right approach.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Main Street Models</div>
+        <p>Financial forecasting & budgeting Excel models for small business owners.</p>
+      </div>
+      <div class="footer-links">
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.fiverr.com" target="_blank">Fiverr ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Main Street Models. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
